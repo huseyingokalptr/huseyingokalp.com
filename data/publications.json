@@ -1,0 +1,350 @@
+{
+ "kitaplar": [
+  {
+   "y": 2026,
+   "t": "San‘a",
+   "p": "Ensar Neşriyat",
+   "note": "Ed. Adnan Demircan, Şaban Öz"
+  },
+  {
+   "y": 2023,
+   "t": "The Conquest and Islamization of Iraq",
+   "p": "Lexington Books",
+   "note": "284 s.",
+   "url": "https://rowman.com/ISBN/9781666929287/The-Conquest-and-Islamization-of-Iraq"
+  },
+  {
+   "y": 2023,
+   "t": "Moriskolar: Zorla Hristiyanlaştırılan Endülüslü Müslümanlar",
+   "p": "İnsan Yayınları",
+   "note": "78 s."
+  },
+  {
+   "y": 2020,
+   "t": "Irak’ın Fethi ve İslamlaşma Süreci",
+   "p": "İnsan Yayınları",
+   "note": "412 s."
+  },
+  {
+   "y": 2019,
+   "t": "The History of Moriscos: Socio-cultural and Religious Aspects",
+   "p": "GRIN Verlag",
+   "note": "ISBN 978-3-346-03344-4"
+  }
+ ],
+ "ceviriler": [
+  {
+   "y": 2021,
+   "t": "İran Tarihi",
+   "p": "İnkılâp Kitabevi",
+   "note": "Çeviri (Iran in World History)"
+  }
+ ],
+ "bolumler": [
+  {
+   "y": 2026,
+   "t": "Sâsânîlerin Yıkılışı ve İran Coğrafyasının Dönüşümü",
+   "in": "İslam’da Mücadele, Fetih ve Coğrafya",
+   "p": "Rağbet Yayınları"
+  },
+  {
+   "y": 2025,
+   "t": "Hasan el-Basrî: Erken Dönem İslam’da Bilgi, Fetihler ve Kültürel Karşılaşmalarla Dolu Bir Yolculuk",
+   "in": "İslâmî İlimlerin Kurucu Nesli Tâbiîn II",
+   "p": "Ensar Neşriyat"
+  },
+  {
+   "y": 2025,
+   "t": "Müdeccenler ve Moriskolar: Müslümanlar Üzerinde Hristiyan Kimliği İnşa Çabası",
+   "in": "Endülüs İslam Kültür ve Medeniyeti Araştırmaları, 25. Cilt: Endülüs’te Reconquista Süreci ve Engizisyon",
+   "p": "Uluslararası Grafiker Yayınları"
+  },
+  {
+   "y": 2025,
+   "t": "Hz. Peygamber Döneminde Zaman Kavramı ve Tasavvuruna Dair Düşünceler",
+   "in": "Siyere Dair Kavramlar, Olaylar, Sorunlar ve Öteki ile İlişkiler",
+   "p": "Babıali Kültür Yayıncılığı"
+  },
+  {
+   "y": 2024,
+   "t": "Peygamber’in Mecûsîlerle Münasebetleri Müzakeresi",
+   "in": "Hz. Peygamber’in Muasırlarıyla Münasebetleri IV: Hıristiyanlarla ve Mecûsîlerle Münasebetler",
+   "p": "Ensar Neşriyat",
+   "note": "Ed. Adnan Demircan"
+  },
+  {
+   "y": 2024,
+   "t": "Eski Çağlar; Yeni Çağlar: Risâlet; I. Yükselme Dönemi: İlk Dört Halife; I. Yükselme Dönemi: Emevîler; II. Savunma Dönemi",
+   "in": "Sorularla İslam’ın Kısa Tarihi",
+   "p": "Kapı Yayınları",
+   "note": "Ali Kuşcalı, Yavuz Selim Göl ve Osman Kocabaş ile"
+  },
+  {
+   "y": 2024,
+   "t": "Kaşıkçı Ali Rıza Efendi’nin Yaşadığı Dönem",
+   "in": "Kaşıkçı Ali Rıza Konevî’nin Hayatı ve İlmî Kişiliği",
+   "p": "Konya Büyükşehir Belediyesi Kültür Yayınları",
+   "note": "Ed. Furkan Çakır"
+  },
+  {
+   "y": 2023,
+   "t": "Tarih Tasarımı Bakımından Kur’an: Mağara Arkadaşları Örneği",
+   "in": "Kur’an ve Tarih",
+   "p": "Kitabe Yayınları"
+  },
+  {
+   "y": 2023,
+   "t": "Kervansaray",
+   "in": "İslam Düşünce Atlası",
+   "p": "Konya Büyükşehir Belediyesi Kültür Yayınları",
+   "note": "Ansiklopedi maddesi, ed. İbrahim Halil Üçer"
+  },
+  {
+   "y": 2022,
+   "t": "Irak Tarihinde Din ve Kültür: Çatışmalar ve Kaynaşmalar",
+   "in": "Orta Doğu’da Din ve Medeniyet",
+   "p": "Necmettin Erbakan Üniversitesi Yayınları"
+  },
+  {
+   "y": 2021,
+   "t": "Câhiliye Devri’nden Asr-ı Saâdete Hac İbadetinin Tahrif ve Tashih Süreci",
+   "in": "Hac Tarihi",
+   "p": "Türkiye Diyanet Vakfı Yayınları"
+  }
+ ],
+ "makaleler": [
+  {
+   "y": 2026,
+   "t": "The Early Islamic Conquests Database–Balādhurī (EICD-B): Large Language Model Extraction of Conquest Data from Futūḥ al-buldān",
+   "j": "Digital Scholarship in the Humanities 41/4, 2108–2124",
+   "with": "Ali Çetinkaya",
+   "idx": "SSCI",
+   "doi": "10.1093/llc/fqag093"
+  },
+  {
+   "y": 2026,
+   "t": "The Origins of Criticisms on Caliph ʿUthman b. ʿAffan’s Policy of Appointing Governors and His Generosity Towards His Own Relatives",
+   "j": "Veredas do Direito 23/4",
+   "with": "Hüseyin Tuncer",
+   "idx": "ESCI",
+   "doi": "10.18623/rvd.v23.n4.4992"
+  },
+  {
+   "y": 2026,
+   "t": "Dijital Beşerî Bilimler ve İslam Tarihi Araştırmaları: Yöntemler, Projeler ve Geleceğe Dönük Bir Değerlendirme",
+   "j": "İslam Araştırmaları Dergisi 56, 353–375",
+   "with": "Ali Çetinkaya",
+   "idx": "TR Dizin",
+   "doi": "10.26570/isad.1914814",
+   "url": "https://dergipark.org.tr/tr/pub/isad/article/1914814",
+   "oa": true
+  },
+  {
+   "y": 2026,
+   "t": "Selçuklu Kervansaraylarından Osmanlı Hanlarına: Anadolu’da Tüccar Konaklama Yapılarının Dönüşümü",
+   "j": "Türkiye İlahiyat Araştırmaları Dergisi 10/1, 1–17",
+   "idx": "TR Dizin",
+   "doi": "10.32711/tiad.1571893",
+   "url": "https://dergipark.org.tr/tr/pub/tiad/article/1571893",
+   "oa": true
+  },
+  {
+   "y": 2026,
+   "t": "Hasan el-Basrî ve Erken Dönem İslâm Dünyasının Sınır Bölgeleri",
+   "j": "Kilis 7 Aralık Üniversitesi İlahiyat Fakültesi Dergisi 13/2, 1–23",
+   "with": "Sami Bayrakcı",
+   "idx": "TR Dizin",
+   "doi": "10.46353/k7auifd.1915390",
+   "url": "https://dergipark.org.tr/tr/pub/k7auifd/article/1915390",
+   "oa": true
+  },
+  {
+   "y": 2026,
+   "t": "Kudüs’ün İsimleri: Başlangıçtan Günümüze Tarihsel Bir İnceleme",
+   "j": "Filistin Araştırmaları Dergisi 19/2, 127–148",
+   "idx": "Scopus",
+   "doi": "10.34230/fiad.1743569",
+   "url": "https://dergipark.org.tr/tr/pub/fiad/article/1743569",
+   "oa": true
+  },
+  {
+   "y": 2025,
+   "t": "Sahabe Coğrafyası: Abdullah b. Ömer Örneği",
+   "j": "Marife Dini Araştırmalar Dergisi 25/1, 74–90",
+   "with": "Mehmet Emin Demir",
+   "idx": "TR Dizin",
+   "doi": "10.33420/marife.1556288",
+   "url": "https://dergipark.org.tr/tr/pub/marife/article/1556288",
+   "oa": true
+  },
+  {
+   "y": 2025,
+   "t": "Klasik İslam Âlimlerinin Perspektifinde Tarihin Başlangıcı",
+   "j": "Mütefekkir 12/23, 15–40",
+   "with": "Ali Kuşcalı",
+   "idx": "TR Dizin",
+   "doi": "10.30523/mutefekkir.1733063",
+   "url": "https://dergipark.org.tr/tr/pub/mutefekkir/article/1733063",
+   "oa": true
+  },
+  {
+   "y": 2024,
+   "t": "İslam ve Zamanın Daimi Önemi: İnsan Varoluşundaki Rolünü ve Kültürel Perspektifleri Keşfetmek",
+   "j": "İSTEM 43, 357–380",
+   "with": "Davut Baş",
+   "idx": "TR Dizin",
+   "doi": "10.31591/istem.1464271",
+   "url": "https://dergipark.org.tr/tr/pub/istem/article/1464271",
+   "oa": true
+  },
+  {
+   "y": 2023,
+   "t": "Erken Dönem İslam Fetihleri Üzerine Çağdaş Değerlendirmeler (Arapça)",
+   "j": "Şarkiyat İlmi Araştırmalar Dergisi 15/1, 137–157",
+   "idx": "TR Dizin",
+   "doi": "10.26791/sarkiat.1179930",
+   "url": "https://dergipark.org.tr/tr/pub/sarkiat/article/1179930",
+   "oa": true
+  },
+  {
+   "y": 2022,
+   "t": "Bir Savaş Taktisyeni Olarak Hâlid b. Velîd",
+   "j": "İslami İlimler Dergisi 17/1, 37–47",
+   "idx": "TR Dizin",
+   "doi": "10.34082/islamiilimler.1093913",
+   "url": "https://dergipark.org.tr/tr/pub/islamiilimler/article/1093913",
+   "oa": true
+  },
+  {
+   "y": 2021,
+   "t": "Gazve ve Seriyyeler Açısından Hz. Peygamber’in Hayatı",
+   "j": "Siyer Araştırmaları Dergisi 11, 71–88",
+   "url": "https://dergipark.org.tr/tr/pub/siyer/article/1022143",
+   "oa": true
+  },
+  {
+   "y": 2021,
+   "t": "İslâm’ın Siyasallaşması: Osmanlı Devleti’nin Son Döneminde Kimlik, Devlet, İnanç ve Cemaatin Yeniden Yapılandırılması, Kemal H. Karpat (kitap değerlendirmesi)",
+   "j": "Mütefekkir 8/15, 315–319",
+   "idx": "TR Dizin",
+   "doi": "10.30523/mutefekkir.949265",
+   "url": "https://dergipark.org.tr/tr/pub/mutefekkir/article/949265",
+   "oa": true
+  },
+  {
+   "y": 2019,
+   "t": "Moriskoların Hristiyanlaşma Süreci",
+   "j": "Necmettin Erbakan Üniversitesi İlahiyat Fakültesi Dergisi 47, 359–376",
+   "url": "https://dergipark.org.tr/tr/pub/neuifd/article/613213",
+   "oa": true
+  }
+ ],
+ "bildiriler": [
+  {
+   "y": 2025,
+   "t": "Computational Preservation of Damascus Heritage: A Network Analysis of al-Ḥāzimī’s Kitāb al-Amākin",
+   "e": "10. Uluslararası Dini Araştırmalar ve İnsan Sempozyumu",
+   "l": "Şam, Suriye"
+  },
+  {
+   "y": 2025,
+   "t": "Hasan al-Basrī: A Journey Through Knowledge, Conquests, and Cultural Encounters in Early Islam",
+   "e": "II. Uluslararası İslami İlimlerin Kurucu Nesli Tâbiîn Sempozyumu",
+   "l": "Sakarya"
+  },
+  {
+   "y": 2025,
+   "t": "Sâsânîlerin Yıkılışı ve İran Coğrafyasının Dönüşümü",
+   "e": "İslam’da Mücadele, Fetih ve Coğrafya Sempozyumu",
+   "l": "Konya"
+  },
+  {
+   "y": 2024,
+   "t": "Empowering Youth in Early Islam: The Leadership and Legacy of Young Companions During the Prophet’s Era",
+   "e": "The World Youth Studies Congress IV",
+   "l": "Roma, İtalya"
+  },
+  {
+   "y": 2024,
+   "t": "The Historical and Social Perception of the Concept of Diyanet",
+   "e": "5. International Boğaziçi Scientific Studies Congress",
+   "l": "İstanbul"
+  },
+  {
+   "y": 2023,
+   "t": "Tarih Tasarımı Bakımından Kur’an: Mağara Arkadaşları Örneği",
+   "e": "Kur’an ve Tarih Sempozyumu",
+   "l": "Bingöl"
+  },
+  {
+   "y": 2023,
+   "t": "Peygamberimizin Gençlere Yüklediği Görev ve Sorumluluklar",
+   "e": "İslam’da Tarih, Bilim, Medeniyet Sempozyumu",
+   "l": "Konya"
+  },
+  {
+   "y": 2023,
+   "t": "When Does History Begin?",
+   "e": "International Scientific and Academic Research Congress",
+   "l": "Tiflis, Gürcistan"
+  },
+  {
+   "y": 2023,
+   "t": "Abdulmalik bin Marwan’s Contributions to the Sustainable Development of the Umayyad Dynasty",
+   "e": "6th International Symposium on Human, Social and Sustainable Development Research",
+   "l": "Hammamet, Tunus"
+  },
+  {
+   "y": 2022,
+   "t": "From Caravanserais to Hans: The Transformation of Merchant Accommodations between 10th-Century Abbasids and 16th-Century Ottomans",
+   "e": "International Medieval Congress 2022",
+   "l": "Leeds, İngiltere"
+  },
+  {
+   "y": 2021,
+   "t": "Irak Tarihinde Din ve Kültür: Çatışmalar ve Kaynaşmalar",
+   "e": "Uluslararası Orta Doğu’da Din ve Medeniyet Sempozyumu",
+   "l": "Konya"
+  },
+  {
+   "y": 2021,
+   "t": "Câhiliye Devrinden Asr-ı Saâdet’e Hac İbadetinin Tahrif ve Tashih Süreci",
+   "e": "Uluslararası Hac Sempozyumu",
+   "l": "Ankara"
+  },
+  {
+   "y": 2021,
+   "t": "Khalid ibn al-Walid’s Military Career",
+   "e": "Society for Military History 87th Annual Meeting",
+   "l": "Norfolk, ABD"
+  }
+ ],
+ "yazilar": [
+  {
+   "y": 2022,
+   "t": "Günler, Aylar ve Yıllar",
+   "j": "İnsicam 14, 24–25"
+  },
+  {
+   "y": 2021,
+   "t": "Peygamberlerle Tarihi Dönemlendirmek",
+   "j": "Siyer 20, 104–107"
+  },
+  {
+   "y": 2021,
+   "t": "Râşid Halifeler ve Emevîler Döneminde Hac ve Toplumsal Restorasyon",
+   "j": "Derin Tarih 112, 40–43"
+  }
+ ],
+ "editorluk": [
+  {
+   "t": "Marife Dini Araştırmalar Dergisi",
+   "p": "Editörlük"
+  },
+  {
+   "y": 2020,
+   "t": "Tevilat",
+   "p": "Selçuk Üniversitesi, yayın kurulu"
+  }
+ ]
+}
