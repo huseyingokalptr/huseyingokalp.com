@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hüseyin Gökalp</title>
+<meta name="description" content="Hüseyin Gökalp: akademik çalışmalar, yazılar ve konferanslar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1d1b18;--muted:#6b645a;--paper:#faf7f1;--line:#e4ddd0;--accent:#7a3b2e;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "EB Garamond",Georgia,serif}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-color:var(--accent)}
+  header.top{position:sticky;top:0;background:rgba(250,247,241,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;height:60px;font-family:Inter,sans-serif;font-size:14px}
+  nav .brand{font-family:"EB Garamond",serif;font-size:21px;font-weight:600;color:var(--ink);border:0}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav ul a{color:var(--muted)} nav ul a:hover{color:var(--accent)}
+  .hero{padding:88px 0 56px;display:grid;grid-template-columns:1fr 180px;gap:40px;align-items:center}
+  .hero h1{font-size:52px;line-height:1.1;margin:0 0 12px;font-weight:600}
+  .hero .role{font-family:Inter,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .hero p{font-size:20px;color:#3a352f;margin:0}
+  .photo{width:180px;height:220px;border-radius:4px;background:#e9e2d4;display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:Inter,sans-serif;font-size:12px;text-align:center}
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  h2{font-size:30px;font-weight:600;margin:0 0 20px}
+  .list{list-style:none;margin:0;padding:0}
+  .list li{padding:14px 0;border-bottom:1px dotted var(--line);display:grid;grid-template-columns:90px 1fr;gap:16px}
+  .list .y{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);padding-top:4px}
+  .list .t{font-weight:600} .list .s{color:var(--muted);font-style:italic}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:20px} .card p{margin:0;color:var(--muted);font-size:16px}
+  .note{font-family:Inter,sans-serif;font-size:12px;background:#fff4d6;border:1px solid #ecd48a;padding:2px 8px;border-radius:3px;color:#7a5b00}
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);font-family:Inter,sans-serif;font-size:13px;color:var(--muted)}
+  @media (max-width:680px){.hero{grid-template-columns:1fr;padding-top:48px}.hero h1{font-size:40px}nav ul{gap:14px}nav ul li:nth-child(n+4){display:none}.list li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><nav>
+  <a class="brand" href="#">Hüseyin Gökalp</a>
+  <ul><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#yayinlar">Yayınlar</a></li><li><a href="#yazilar">Yazılar</a></li><li><a href="#konferanslar">Konferanslar</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+</nav></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="role">İslam Tarihi · Yazar</div>
+      <h1>Hüseyin Gökalp</h1>
+      <p>İslam tarihi ve tarih yazımı üzerine çalışmalar, köşe yazıları ve konferanslar.</p>
+    </div>
+    <div class="photo">Fotoğraf<br>buraya</div>
+  </div>
+
+  <section id="hakkimda">
+    <h2>Hakkımda</h2>
+    <p><span class="note">Taslak metin</span> Buraya kısa bir biyografi gelecek: eğitim geçmişi, çalışma alanları, görev yaptığınız kurumlar ve ilgi alanlarınız. İki üç paragraf yeterli.</p>
+  </section>
+
+  <section id="yayinlar">
+    <h2>Akademik Yayınlar</h2>
+    <ul class="list">
+      <li><span class="y">2025</span><span><span class="t">Makale başlığı</span><br><span class="s">Dergi adı, cilt/sayı, sayfa</span></span></li>
+      <li><span class="y">2024</span><span><span class="t">Kitap veya bölüm başlığı</span><br><span class="s">Yayınevi, şehir</span></span></li>
+      <li><span class="y">2023</span><span><span class="t">Tez veya bildiri başlığı</span><br><span class="s">Kurum / sempozyum</span></span></li>
+    </ul>
+  </section>
+
+  <section id="yazilar">
+    <h2>Köşe Yazıları</h2>
+    <div class="cards">
+      <div class="card"><h3>Yazı başlığı</h3><p>Yayın tarihi · kısa özet</p></div>
+      <div class="card"><h3>Yazı başlığı</h3><p>Yayın tarihi · kısa özet</p></div>
+      <div class="card"><h3>Yazı başlığı</h3><p>Yayın tarihi · kısa özet</p></div>
+    </div>
+  </section>
+
+  <section id="konferanslar">
+    <h2>Konferanslar ve Konuşmalar</h2>
+    <ul class="list">
+      <li><span class="y">2026</span><span><span class="t">Konuşma başlığı</span><br><span class="s">Yer / kurum</span></span></li>
+      <li><span class="y">2025</span><span><span class="t">Konuşma başlığı</span><br><span class="s">Yer / kurum</span></span></li>
+    </ul>
+  </section>
+
+  <section id="iletisim">
+    <h2>İletişim</h2>
+    <p>E-posta: <span class="note">eklenecek</span><br>
+    Sosyal medya: <span class="note">X / LinkedIn / Academia / ORCID bağlantıları</span></p>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Hüseyin Gökalp</div></footer>
+</body>
+</html>
