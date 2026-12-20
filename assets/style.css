@@ -307,3 +307,33 @@ nav .dd:nth-last-child(2)>ul{left:auto;right:-16px}
 .press .t{font-weight:600;color:var(--ink)}
 .press .t:hover{color:var(--accent)}
 .at-stats{margin-top:0}
+/* ---------- Tam genişlik slider */
+.hslider{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:min(78vh,660px);min-height:420px;overflow:hidden;background:#142f32}
+.hslide{position:absolute;inset:0;display:block;color:#fff;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+.hslide.on{opacity:1;visibility:visible}
+.hslide:hover{text-decoration:none}
+.hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 7s ease}
+.hslide.on img{transform:scale(1)}
+.hslide:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,28,30,.82) 0%,rgba(8,28,30,.55) 38%,rgba(8,28,30,.05) 75%),linear-gradient(0deg,rgba(8,28,30,.55),transparent 40%)}
+.hcap{position:absolute;z-index:1;left:max(24px,calc(50vw - 552px));bottom:96px;max-width:560px;display:block}
+.hcap .k{display:block;font:600 12px/1.6 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f0c28f}
+.hcap b{display:block;font-size:clamp(38px,5.4vw,68px);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:8px 0 14px}
+.hcap .d{display:block;font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:#e7efee}
+.hcap .go{display:inline-block;margin-top:22px;padding:11px 20px;border:1px solid rgba(255,255,255,.7);border-radius:4px;font:500 14px Inter,sans-serif;color:#fff}
+.hslide:hover .go{background:#fff;color:var(--accent)}
+.hnav{position:absolute;z-index:2;left:max(24px,calc(50vw - 552px));bottom:34px;display:flex;align-items:center;gap:12px}
+.hnav>button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;font:22px/1 Inter,sans-serif;cursor:pointer}
+.hnav>button:hover{background:#fff;color:var(--accent)}
+.hnav .dots button{background:rgba(255,255,255,.45)}
+.hnav .dots button.on{background:#fff}
+.hero-intro{grid-template-columns:1fr;padding-top:52px}
+.hero-intro .lead{max-width:720px}
+@media (prefers-reduced-motion:reduce){.hslide,.hslide img{transition:none}}
+@media(max-width:760px){
+ .hslider{height:min(74vh,560px);min-height:440px}
+ .hslide:after{background:linear-gradient(0deg,rgba(8,28,30,.9) 0%,rgba(8,28,30,.6) 45%,rgba(8,28,30,.1) 80%)}
+ .hcap{left:20px;right:20px;bottom:82px}
+ .hcap .d{font-size:17px}
+ .hnav{left:20px;bottom:24px}
+}
+body:has(.hslider){overflow-x:clip}
