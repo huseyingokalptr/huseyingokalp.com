@@ -12,6 +12,16 @@ document.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('click',e=>{if(!e.target.closest('nav')) toggleMenu(false)});
+// Açılır alt menüler: masaüstünde üzerine gelince ya da tıklayınca açılır, Esc ve dışarı tıklama kapatır.
+const dds=[...document.querySelectorAll('nav .dd')];
+const closeDd=except=>dds.forEach(d=>{if(d!==except){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')}});
+dds.forEach(d=>{
+  const b=d.querySelector('.ddb');
+  b.onclick=()=>{if(matchMedia('(max-width:760px)').matches)return;const o=!d.classList.contains('open');closeDd(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))};
+  d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=dds.find(d=>d.classList.contains('open'));if(o){closeDd();o.querySelector('.ddb').focus()}}});
 
 const modal=document.querySelector('dialog');
 if(modal && modal.showModal){
