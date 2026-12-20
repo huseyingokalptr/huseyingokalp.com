@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İslam Tarihi Tezleri · Hüseyin Gökalp</title>
+<meta name="description" content="Türkiye’de 1984–2025 arasında tamamlanan 2.300 İslam Tarihi yüksek lisans ve doktora tezi: etkileşimli grafikler, filtreler ve aranabilir tez listesi.">
+<meta property="og:title" content="İslam Tarihi Tezleri · Hüseyin Gökalp">
+<meta property="og:description" content="Türkiye’de 1984–2025 arasında tamamlanan 2.300 İslam Tarihi yüksek lisans ve doktora tezi: etkileşimli grafikler, filtreler ve aranabilir tez listesi.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://huseyingokalp.com/tezler.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><nav>
+  <a class="brand" href="index.html">Hüseyin Gökalp</a>
+  <button class="menu-btn" aria-label="Menü">Menü</button>
+  <ul><li><a href="index.html">Ana Sayfa</a></li><li><a href="hakkinda.html">Hakkında</a></li><li><a href="yayinlar.html">Yayınlar</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="tezler.html" class="on">İslam Tarihi Tezleri</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
+</nav></div></header>
+<main class="wrap">
+<div class="page-head"><h1>İslam Tarihi Tezleri</h1><p>YÖK Ulusal Tez Merkezi’nde kayıtlı, 1984–2025 arasında tamamlanmış 2.300 İslam Tarihi yüksek lisans ve doktora tezi. Grafikler seçtiğiniz filtrelere göre güncellenir; bir çubuğa tıklamak da o değere göre süzer.</p></div>
+<div id="tz" class="tz">
+<div class="tz-kpi" id="tzKpi" aria-live="polite"></div>
+<div class="tz-bar">
+  <input type="search" id="tzQ" placeholder="Başlık, yazar, danışman ya da üniversite ara…" aria-label="Tezlerde ara">
+  <div class="tz-seg" id="tzTur" role="group" aria-label="Tez türü"><button class="on" data-v="">Tümü</button><button data-v="yl">Yüksek lisans</button><button data-v="dr">Doktora</button></div>
+  <button class="tz-more" id="tzToggle" aria-expanded="false">Filtreler</button>
+  <a class="tz-jump" id="tzJump" href="#liste"></a>
+</div>
+<div class="tz-filters" id="tzFilters">
+  <label>Yıl<span class="tz-years"><select data-k="y1" aria-label="Başlangıç yılı"></select>–<select data-k="y2" aria-label="Bitiş yılı"></select></span></label>
+  <label>Üniversite<select data-k="uni"><option value="">Tümü</option></select></label><label>İncelenen dönem<select data-k="donem"><option value="">Tümü</option></select></label><label>Tema<select data-k="tema"><option value="">Tümü</option></select></label><label>Tez türü<select data-k="tur"><option value="">Tümü</option></select></label><label>Danışman<select data-k="danisman"><option value="">Tümü</option></select></label><label>Coğrafya<select data-k="cografya"><option value="">Tümü</option></select></label><label>Dil<select data-k="dil"><option value="">Tümü</option></select></label>
+</div>
+<div class="tz-active" id="tzActive"></div>
+<section class="tz-sec">
+  <h2>Grafikler</h2>
+  <div class="tz-legend"><span><i class="yl"></i>Yüksek lisans</span><span><i class="dr"></i>Doktora</span></div>
+  <div class="tz-grid">
+    <figure class="tz-card wide"><figcaption><b>Yıllara göre tamamlanan tezler</b><span>Bir yıla tıklayınca yalnız o yıl seçilir</span></figcaption><div class="tz-chart" id="cYil"></div></figure>
+    <figure class="tz-card"><figcaption><b>Üniversiteler</b><span>Tez sayısı · ilk 15</span></figcaption><div class="tz-chart" id="cUni"></div></figure>
+    <figure class="tz-card"><figcaption><b>İncelenen dönem</b><span>Tarih sırasıyla</span></figcaption><div class="tz-chart" id="cDonem"></div></figure>
+    <figure class="tz-card"><figcaption><b>Temalar</b><span>Bir tez birden çok temada sayılabilir</span></figcaption><div class="tz-chart" id="cTema"></div></figure>
+    <figure class="tz-card"><figcaption><b>Tez türü</b><span>Tezin yaklaşımı</span></figcaption><div class="tz-chart" id="cTur"></div></figure>
+    <figure class="tz-card"><figcaption><b>En çok tez yöneten danışmanlar</b><span>Tez sayısı · ilk 15</span></figcaption><div class="tz-chart" id="cDan"></div></figure>
+    <figure class="tz-card"><figcaption><b>Başlıkta geçen coğrafya</b><span>Başlığında yer adı bulunan tezler</span></figcaption><div class="tz-chart" id="cCog"></div></figure>
+    <figure class="tz-card wide"><figcaption><b>İncelenen dönemlerin yıllara göre payı</b><span>Beş yıllık dönemlerde tezlerin yüzdesi</span></figcaption><div class="tz-chart" id="cPay"></div></figure>
+  </div>
+</section>
+<section class="tz-sec" id="liste">
+  <div class="tz-lhead"><h2>Tez listesi <span class="count" id="tzCount"></span></h2>
+  <div class="tz-ltools"><select id="tzSort" aria-label="Sıralama"><option value="yeni">Yeniden eskiye</option><option value="eski">Eskiden yeniye</option><option value="baslik">Başlığa göre (A–Z)</option><option value="sayfa">Sayfa sayısına göre</option></select><button id="tzCsv" class="tz-btn">CSV indir</button></div></div>
+  <ol class="tz-list" id="tzList"></ol>
+  <p class="tz-empty" id="tzEmpty" hidden>Bu filtrelere uyan tez yok. <button class="tz-link" data-clear>Filtreleri temizle</button></p>
+  <button class="tz-btn wide" id="tzMore">Daha fazla göster</button>
+</section>
+<section class="tz-sec">
+  <h2>Kaynakça taramasından</h2>
+  <p class="tz-note">Bu göstergeler kaynakçası okunabilen 1.768 tezin 234.448 künyesinin taranmasına dayanır ve filtrelerle değişmez. Sayım birimi tezdir: bir eser bir tezde kaç kez geçerse geçsin bir sayılır.</p>
+  <div class="tz-grid">
+    <figure class="tz-card wide"><figcaption><b>En çok atıf alan klasik eserler</b><span>Eseri kaynakçasında gösteren tezlerin yüzdesi</span></figcaption><div class="tz-chart" id="rKlasik"></div></figure>
+    <figure class="tz-card wide"><figcaption><b>En çok atıf alan çağdaş kitaplar</b><span>Eseri kaynakçasında gösteren tezlerin yüzdesi</span></figcaption><div class="tz-chart" id="rCagdas"></div></figure>
+    <figure class="tz-card wide"><figcaption><b>En çok atıf alan tezler</b><span>Başka tezlerin kaynakçasında geçme sayısı · 2.387 atıf bağı</span></figcaption><div class="tz-chart" id="rAtif"></div></figure>
+    <figure class="tz-card wide"><figcaption><b>En geniş akademik soylar</b><span>Doktora danışmanlığı zinciriyle bağlı doktora sayısı</span></figcaption><div class="tz-chart" id="rSoy"></div></figure>
+  </div>
+</section>
+<section class="tz-sec tz-method">
+  <h2>Veri ve yöntem</h2>
+  <p>Korpus, YÖK kaydında İslam Tarihi (ana)bilim dalında yapılmış tezler ile bölüm kaydı boş ya da çatı adlı olup danışmanı İslam Tarihi hocası olan tezlerden oluşur. Ad değiştiren üniversiteler bugünkü adlarıyla birleştirildi; Konya’daki ilahiyat fakültesinin tezleri 2012’den itibaren Necmettin Erbakan adıyla kayıtlı olduğundan iki ad ayrı tutuldu. Danışman adlarının farklı yazımları birleştirildi; eş danışmanlı tezlerde ilk danışman sayıldı. İncelenen dönem, tema ve tez türü başlık, YÖK dizin terimleri ve özet üzerinden sözlükle kodlandı; bu kodlama kestirimdir ve tek tek tezlerde yanılabilir. Sayfa sayısı, PDF’i erişime açık tezler içindir.</p>
+  <p>Hazırlayan: Hüseyin Gökalp. Tezin tam kaydına ulaşmak için tez numarasıyla <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener">YÖK Ulusal Tez Merkezi</a>’nde arama yapabilirsiniz.</p>
+</section>
+</div>
+<noscript><p>Grafikler ve tez listesi için JavaScript gereklidir.</p></noscript>
+</main>
+<footer><div class="wrap"><span>© 2026 Hüseyin Gökalp</span><span><a href="https://www.youtube.com/@huseyin-gokalp">YouTube</a> · <a href="https://orcid.org/0000-0002-7954-083X">ORCID</a> · <a href="https://dergipark.org.tr/tr/pub/@huseyingokalp1">DergiPark</a></span></div></footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/tezler.js"></script>
+</body>
+</html>
