@@ -76,9 +76,9 @@ if(search){
 }
 
 // Ana sayfa slider: 7 sn'de bir geçer; fareyle üzerine gelince, odaklanınca ya da hareket azaltma tercihinde durur.
-const slider=document.querySelector('.slider');
+const slider=document.querySelector('.hslider');
 if(slider){
-  const slides=[...slider.querySelectorAll('.slide')], dots=[...slider.querySelectorAll('.dots button')];
+  const slides=[...slider.querySelectorAll('.hslide')], dots=[...slider.querySelectorAll('.dots button')];
   let cur=0, timer=null;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show=i=>{
