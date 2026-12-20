@@ -45,6 +45,7 @@ filters.forEach(button=>{
       b.classList.toggle('on',b===button);
       b.setAttribute('aria-pressed',String(b===button));
     });
+    if(button.dataset.g){document.querySelectorAll('.rsec').forEach(c=>c.hidden=button.dataset.g!=='all' && c.dataset.g!==button.dataset.g);return;}
     document.querySelectorAll('.vcard,.ylist li').forEach(c=>c.hidden=button.dataset.f!=='all' && c.dataset.cat!==button.dataset.f);
   };
 });
