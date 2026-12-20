@@ -190,7 +190,8 @@ def sel(key, label):
     return f'<label>{label}<select data-k="{key}"><option value="">Tümü</option></select></label>'
 def card(id_, title, sub, wide=False):
     return f'<figure class="tz-card{" wide" if wide else ""}"><figcaption><b>{title}</b><span>{sub}</span></figcaption><div class="tz-chart" id="{id_}"></div></figure>'
-tez = f'''<div class="page-head"><h1>İslam Tarihi Tezleri</h1><p>YÖK Ulusal Tez Merkezi’nde kayıtlı, {y0}–{y1} arasında tamamlanmış {fmt(n_t)} İslam Tarihi yüksek lisans ve doktora tezi. Grafikler seçtiğiniz filtrelere göre güncellenir; bir çubuğa tıklamak da o değere göre süzer.</p></div>
+tez = f'''<div class="page-head"><h1>İslam Tarihi Tezleri</h1><p>YÖK Ulusal Tez Merkezi’nde kayıtlı, {y0}–{y1} arasında tamamlanmış {fmt(n_t)} İslam Tarihi yüksek lisans ve doktora tezi. Grafikler seçtiğiniz filtrelere göre güncellenir; bir çubuğa tıklamak da o değere göre süzer.</p>
+<div class="btns" style="margin-top:16px"><a class="btn fill" href="assets/dosya/Islam_Tarihi_Tezleri_Rapor.pdf" download>Raporu indir (PDF, 52 sayfa)</a><a class="btn" href="#liste">Tez listesine git</a></div></div>
 <div id="tz" class="tz">
 <div class="tz-kpi" id="tzKpi" aria-live="polite"></div>
 <div class="tz-bar">
@@ -238,7 +239,7 @@ tez = f'''<div class="page-head"><h1>İslam Tarihi Tezleri</h1><p>YÖK Ulusal Te
 <section class="tz-sec tz-method">
   <h2>Veri ve yöntem</h2>
   <p>Korpus, YÖK kaydında İslam Tarihi (ana)bilim dalında yapılmış tezler ile bölüm kaydı boş ya da çatı adlı olup danışmanı İslam Tarihi hocası olan tezlerden oluşur. Ad değiştiren üniversiteler bugünkü adlarıyla birleştirildi; Konya’daki ilahiyat fakültesinin tezleri 2012’den itibaren Necmettin Erbakan adıyla kayıtlı olduğundan iki ad ayrı tutuldu. Danışman adlarının farklı yazımları birleştirildi; eş danışmanlı tezlerde ilk danışman sayıldı. İncelenen dönem, tema ve tez türü başlık, YÖK dizin terimleri ve özet üzerinden sözlükle kodlandı; bu kodlama kestirimdir ve tek tek tezlerde yanılabilir. Sayfa sayısı, PDF’i erişime açık tezler içindir.</p>
-  <p>Hazırlayan: Hüseyin Gökalp. Tezin tam kaydına ulaşmak için tez numarasıyla <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener">YÖK Ulusal Tez Merkezi</a>’nde arama yapabilirsiniz.</p>
+  <p>Hazırlayan: Hüseyin Gökalp. Bütün grafikler ve tanımlar <a href="assets/dosya/Islam_Tarihi_Tezleri_Rapor.pdf" download>raporun PDF’inde</a> (1,2 MB). Tezin tam kaydına ulaşmak için tez numarasıyla <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener">YÖK Ulusal Tez Merkezi</a>’nde arama yapabilirsiniz.</p>
 </section>
 </div>
 <noscript><p>Grafikler ve tez listesi için JavaScript gereklidir.</p></noscript>'''
