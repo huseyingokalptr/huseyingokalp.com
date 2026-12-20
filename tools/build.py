@@ -6,7 +6,7 @@ P = json.load(open(os.path.join(ROOT, 'data/publications.json'), encoding='utf-8
 VIDS = [l.split(';;', 1) for l in open(os.path.join(ROOT, 'data/videos.txt'), encoding='utf-8').read().strip().splitlines()]
 
 NAV = [('index.html', 'Ana Sayfa'), ('hakkinda.html', 'Hakkında'), ('yayinlar.html', 'Yayınlar'),
-       ('videolar.html', 'Videolar'), ('iletisim.html', 'İletişim')]
+       ('videolar.html', 'Videolar'), ('tezler.html', 'İslam Tarihi Tezleri'), ('iletisim.html', 'İletişim')]
 LINKS = [
   ('YT', 'YouTube', '@huseyin-gokalp', 'https://www.youtube.com/@huseyin-gokalp'),
   ('iD', 'ORCID', '0000-0002-7954-083X', 'https://orcid.org/0000-0002-7954-083X'),
@@ -14,7 +14,7 @@ LINKS = [
   ('YÖK', 'YÖK Akademik', 'Akademik özgeçmiş', 'https://akademik.yok.gov.tr/academician-details?authorGuidId=88907B4C4F0FB92C'),
 ]
 
-def page(fn, title, desc, body, modal=False):
+def page(fn, title, desc, body, modal=False, scripts=()):
     nav = ''.join(f'<li><a href="{h}"{" class=\"on\"" if h == fn else ""}>{t}</a></li>' for h, t in NAV)
     mod = ('<div class="modal" id="vmodal" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="Kapat">×</button>'
            '<iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video"></iframe></div></div>') if modal else ''
@@ -39,7 +39,7 @@ def page(fn, title, desc, body, modal=False):
 <header class="top"><div class="wrap"><nav>
   <a class="brand" href="index.html">Hüseyin Gökalp</a>
   <button class="menu-btn" aria-label="Menü">Menü</button>
-  <ul>{nav}</ul>
+  <ul id="menu">{nav}</ul>
 </nav></div></header>
 <main class="wrap">
 {body}
@@ -47,6 +47,7 @@ def page(fn, title, desc, body, modal=False):
 <footer><div class="wrap"><span>© 2026 Hüseyin Gökalp</span><span><a href="https://www.youtube.com/@huseyin-gokalp">YouTube</a> · <a href="https://orcid.org/0000-0002-7954-083X">ORCID</a> · <a href="https://dergipark.org.tr/tr/pub/@huseyingokalp1">DergiPark</a></span></div></footer>
 {mod}
 <script src="assets/site.js"></script>
+{''.join(f'<script src="{x}"></script>' for x in scripts)}
 </body>
 </html>
 '''
@@ -180,6 +181,69 @@ vids = f'''<div class="page-head"><h1>Videolar</h1><p>YouTube kanalındaki konu�
 <div class="vgrid">{''.join(vcard(v, t) for v, t in VIDS)}</div>
 <p class="more"><a href="https://www.youtube.com/@huseyin-gokalp?sub_confirmation=1" target="_blank" rel="noopener">YouTube kanalına abone ol →</a> · <a href="https://www.youtube.com/@huseyin-gokalp/shorts" target="_blank" rel="noopener">Kısa videolar (Shorts) →</a></p>'''
 page('videolar.html', 'Videolar', 'Hüseyin Gökalp’in İslam tarihi, düşünce ve okuma üzerine videoları.', vids, modal=True)
+
+# ---------- İslam Tarihi Tezleri (veri: data/tezler.json, üretim: tools/tezler_veri.py)
+T = json.load(open(os.path.join(ROOT, 'data/tezler.json'), encoding='utf-8'))
+n_t = len(T['tezler']); n_dr = sum(r[2] for r in T['tezler']); y0 = min(r[1] for r in T['tezler']); y1 = max(r[1] for r in T['tezler'])
+fmt = lambda n: f'{n:,}'.replace(',', '.')
+def sel(key, label):
+    return f'<label>{label}<select data-k="{key}"><option value="">Tümü</option></select></label>'
+def card(id_, title, sub, wide=False):
+    return f'<div class="tz-card{" wide" if wide else ""}"><div class="tz-cap"><b>{title}</b><span>{sub}</span></div><div class="tz-chart" id="{id_}"></div></div>'
+tez = f'''<div class="page-head"><h1>İslam Tarihi Tezleri</h1><p>YÖK Ulusal Tez Merkezi’nde kayıtlı, {y0}–{y1} arasında tamamlanmış {fmt(n_t)} İslam Tarihi yüksek lisans ve doktora tezi. Grafikler seçtiğiniz filtrelere göre güncellenir; bir çubuğa tıklamak da o değere göre süzer.</p>
+<div class="btns" style="margin-top:16px"><a class="btn fill" href="assets/dosya/Islam_Tarihi_Tezleri_Rapor.pdf" download>Raporu indir (PDF, 52 sayfa)</a><a class="btn" href="#liste">Tez listesine git</a></div></div>
+<div id="tz" class="tz">
+<div class="tz-kpi" id="tzKpi" aria-live="polite"></div>
+<div class="tz-bar">
+  <input type="search" id="tzQ" placeholder="Başlık, yazar, danışman ya da üniversite ara…" aria-label="Tezlerde ara">
+  <div class="tz-seg" id="tzTur" role="group" aria-label="Tez türü"><button class="on" data-v="">Tümü</button><button data-v="yl">Yüksek lisans</button><button data-v="dr">Doktora</button></div>
+  <button class="tz-more" id="tzToggle" aria-expanded="false">Filtreler</button>
+  <a class="tz-jump" id="tzJump" href="#liste"></a>
+</div>
+<div class="tz-filters" id="tzFilters">
+  <label>Yıl<span class="tz-years"><select data-k="y1" aria-label="Başlangıç yılı"></select>–<select data-k="y2" aria-label="Bitiş yılı"></select></span></label>
+  {sel('uni', 'Üniversite')}{sel('donem', 'İncelenen dönem')}{sel('tema', 'Tema')}{sel('tur', 'Tez türü')}{sel('danisman', 'Danışman')}{sel('cografya', 'Coğrafya')}{sel('dil', 'Dil')}
+</div>
+<div class="tz-active" id="tzActive"></div>
+<section class="tz-sec">
+  <h2>Grafikler</h2>
+  <div class="tz-legend"><span><i class="yl"></i>Yüksek lisans</span><span><i class="dr"></i>Doktora</span></div>
+  <div class="tz-grid">
+    {card('cYil', 'Yıllara göre tamamlanan tezler', 'Bir yıla tıklayınca yalnız o yıl seçilir', True)}
+    {card('cUni', 'Üniversiteler', 'Tez sayısı · ilk 15')}
+    {card('cDonem', 'İncelenen dönem', 'Tarih sırasıyla')}
+    {card('cTema', 'Temalar', 'Bir tez birden çok temada sayılabilir')}
+    {card('cTur', 'Tez türü', 'Tezin yaklaşımı')}
+    {card('cDan', 'En çok tez yöneten danışmanlar', 'Tez sayısı · ilk 15')}
+    {card('cCog', 'Başlıkta geçen coğrafya', 'Başlığında yer adı bulunan tezler')}
+    {card('cPay', 'İncelenen dönemlerin yıllara göre payı', 'Beş yıllık dönemlerde tezlerin yüzdesi', True)}
+  </div>
+</section>
+<section class="tz-sec" id="liste">
+  <div class="tz-lhead"><h2>Tez listesi <span class="count" id="tzCount"></span></h2>
+  <div class="tz-ltools"><select id="tzSort" aria-label="Sıralama"><option value="yeni">Yeniden eskiye</option><option value="eski">Eskiden yeniye</option><option value="baslik">Başlığa göre (A–Z)</option><option value="sayfa">Sayfa sayısına göre</option></select><button id="tzCsv" class="tz-btn">CSV indir</button></div></div>
+  <ol class="tz-list" id="tzList"></ol>
+  <p class="tz-empty" id="tzEmpty" hidden>Bu filtrelere uyan tez yok. <button class="tz-link" data-clear>Filtreleri temizle</button></p>
+  <button class="tz-btn wide" id="tzMore">Daha fazla göster</button>
+</section>
+<section class="tz-sec">
+  <h2>Kaynakça taramasından</h2>
+  <p class="tz-note">Bu göstergeler kaynakçası okunabilen {fmt(T['rapor']['kaynakca_n'])} tezin {fmt(T['rapor']['kunye_n'])} künyesinin taranmasına dayanır ve filtrelerle değişmez. Sayım birimi tezdir: bir eser bir tezde kaç kez geçerse geçsin bir sayılır.</p>
+  <div class="tz-grid">
+    {card('rKlasik', 'En çok atıf alan klasik eserler', 'Eseri kaynakçasında gösteren tezlerin yüzdesi', True)}
+    {card('rCagdas', 'En çok atıf alan çağdaş kitaplar', 'Eseri kaynakçasında gösteren tezlerin yüzdesi', True)}
+    {card('rAtif', 'En çok atıf alan tezler', f"Başka tezlerin kaynakçasında geçme sayısı · {fmt(T['rapor']['atif_bag'])} atıf bağı", True)}
+    {card('rSoy', 'En geniş akademik soylar', 'Doktora danışmanlığı zinciriyle bağlı doktora sayısı', True)}
+  </div>
+</section>
+<section class="tz-sec tz-method">
+  <h2>Veri ve yöntem</h2>
+  <p>Korpus, YÖK kaydında İslam Tarihi (ana)bilim dalında yapılmış tezler ile bölüm kaydı boş ya da çatı adlı olup danışmanı İslam Tarihi hocası olan tezlerden oluşur. Ad değiştiren üniversiteler bugünkü adlarıyla birleştirildi; Konya’daki ilahiyat fakültesinin tezleri 2012’den itibaren Necmettin Erbakan adıyla kayıtlı olduğundan iki ad ayrı tutuldu. Danışman adlarının farklı yazımları birleştirildi; eş danışmanlı tezlerde ilk danışman sayıldı. İncelenen dönem, tema ve tez türü başlık, YÖK dizin terimleri ve özet üzerinden sözlükle kodlandı; bu kodlama kestirimdir ve tek tek tezlerde yanılabilir. Sayfa sayısı, PDF’i erişime açık tezler içindir.</p>
+  <p>Hazırlayan: Hüseyin Gökalp. Bütün grafikler ve tanımlar <a href="assets/dosya/Islam_Tarihi_Tezleri_Rapor.pdf" download>raporun PDF’inde</a> (1,2 MB). Tezin tam kaydına ulaşmak için tez numarasıyla <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener">YÖK Ulusal Tez Merkezi</a>’nde arama yapabilirsiniz.</p>
+</section>
+</div>
+<noscript><p>Grafikler ve tez listesi için JavaScript gereklidir.</p></noscript>'''
+page('tezler.html', 'İslam Tarihi Tezleri', f'Türkiye’de {y0}–{y1} arasında tamamlanan {fmt(n_t)} İslam Tarihi yüksek lisans ve doktora tezi: etkileşimli grafikler, filtreler ve aranabilir tez listesi.', tez, scripts=('assets/tezler.js',))
 
 # ---------- İletişim
 links = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><span class="ic">{i}</span><span>{n}<small>{E(s)}</small></span></a>' for i, n, s, u in LINKS)
