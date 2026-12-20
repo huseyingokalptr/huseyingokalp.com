@@ -360,3 +360,11 @@ body:has(.hslider){overflow-x:clip}
 .ylist .tagpill{margin-bottom:4px}
 .note{margin-top:26px;padding:14px 18px;border-left:3px solid #ad643e;background:#f6eae0;font-size:16.5px}
 @media (max-width:760px){.latest{grid-template-columns:1fr}.nlist li{font-size:17.5px;padding-left:46px}}
+/* Dijital Dersler, Veri Setleri */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.rcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;color:var(--ink)}
+.rcard:hover{border-color:var(--accent);text-decoration:none}
+.rcard b{font-size:21px;font-weight:600;line-height:1.25}
+.rcard .d{color:var(--muted);font-size:16.5px;line-height:1.5}
+.rcard .u{margin-top:auto;font:500 13px Inter,sans-serif;color:#914b2c;word-break:break-all}
+.rsec[hidden]{display:none}
