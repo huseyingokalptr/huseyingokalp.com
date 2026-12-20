@@ -12,6 +12,16 @@ document.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('click',e=>{if(!e.target.closest('nav')) toggleMenu(false)});
+// Açılır alt menüler: masaüstünde üzerine gelince ya da tıklayınca açılır, Esc ve dışarı tıklama kapatır.
+const dds=[...document.querySelectorAll('nav .dd')];
+const closeDd=except=>dds.forEach(d=>{if(d!==except){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')}});
+dds.forEach(d=>{
+  const b=d.querySelector('.ddb');
+  b.onclick=()=>{if(matchMedia('(max-width:760px)').matches)return;const o=!d.classList.contains('open');closeDd(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))};
+  d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=dds.find(d=>d.classList.contains('open'));if(o){closeDd();o.querySelector('.ddb').focus()}}});
 
 const modal=document.querySelector('dialog');
 if(modal && modal.showModal){
@@ -63,4 +73,28 @@ if(search){
   input.oninput=update;
   window.addEventListener('pageshow',update);
   update();
+}
+
+// Ana sayfa slider: 7 sn'de bir geçer; fareyle üzerine gelince, odaklanınca ya da hareket azaltma tercihinde durur.
+const slider=document.querySelector('.slider');
+if(slider){
+  const slides=[...slider.querySelectorAll('.slide')], dots=[...slider.querySelectorAll('.dots button')];
+  let cur=0, timer=null;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show=i=>{
+    cur=(i+slides.length)%slides.length;
+    slides.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.tabIndex=k===cur?0:-1;s.setAttribute('aria-hidden',String(k!==cur));});
+    dots.forEach((d,k)=>{d.classList.toggle('on',k===cur);d.setAttribute('aria-current',String(k===cur));});
+  };
+  const stop=()=>{clearInterval(timer);timer=null};
+  const start=()=>{if(!reduce&&!timer)timer=setInterval(()=>show(cur+1),7000)};
+  slider.querySelector('.sprev').onclick=()=>{show(cur-1);stop();start()};
+  slider.querySelector('.snext').onclick=()=>{show(cur+1);stop();start()};
+  dots.forEach((d,k)=>d.onclick=()=>{show(k);stop();start()});
+  slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);
+  slider.addEventListener('focusin',stop);slider.addEventListener('focusout',start);
+  let x0=null;
+  slider.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;stop()},{passive:true});
+  slider.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null;start()});
+  show(0);start();
 }

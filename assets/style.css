@@ -155,13 +155,7 @@ main:has(.timeline),main:has(.links){max-width:860px}
 @media(max-width:620px){.books,.vgrid{grid-template-columns:1fr;gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img{transition:none}}
 
-@media(min-width:761px) and (max-width:1050px){
- .menu-btn{display:block}
- nav{flex-wrap:wrap;gap:8px}
- nav ul{display:none;width:100%;flex-direction:column;gap:0;padding-bottom:10px}
- nav ul.open{display:flex}
- nav ul a{display:block;padding:9px 0;border-top:1px solid var(--line)}
-}
+
 /* ---------- İslam Tarihi Tezleri */
 .tz{--yl:#9fc4c0;--dr:var(--accent)}
 .tz-kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 18px}
@@ -258,3 +252,55 @@ main:has(.timeline),main:has(.links){max-width:860px}
 .hb.static{grid-template-columns:minmax(0,48%) 1fr}
 .hb.static .hl{white-space:normal;line-height:1.35}
 @media (max-width:760px){.hb.static{grid-template-columns:1fr;gap:3px;padding:5px 4px}}
+/* ---------- Ana sayfa slider ve sosyal bağlantılar */
+.slider{position:relative;min-width:0}
+.slides{position:relative;display:grid}
+.slide{grid-area:1/1;display:block;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.slide.on{opacity:1;visibility:visible}
+.slide:hover{text-decoration:none}
+.slide img{display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:cover}
+.slide .cap{display:block;padding:16px 0 0}
+.slide .k{display:block;font:600 11px/1.6 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#954d2e}
+.slide b{display:block;font-size:27px;font-weight:600;line-height:1.2;margin:2px 0 4px}
+.slide .d{display:block;font-size:17px;line-height:1.45;color:#405150}
+.slide .go{display:inline-block;margin-top:8px;font:500 14px Inter,sans-serif;color:#914b2c}
+.slide:hover .go,.slide:hover b{text-decoration:underline}
+.snav{display:flex;align-items:center;gap:10px;margin-top:14px}
+.snav>button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--accent);font:20px/1 Inter,sans-serif;cursor:pointer}
+.snav>button:hover{border-color:var(--accent)}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.dots button.on{background:var(--accent);width:24px;border-radius:5px}
+.social{display:flex;gap:8px;align-items:center}
+.social a{display:flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;color:var(--accent)}
+.social a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero-social{margin-top:22px}
+footer .social a{width:32px;height:32px}
+footer .wrap{align-items:center}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+@media(max-width:760px){.slider{margin:auto;width:min(100%,460px)}.slide b{font-size:24px}}
+/* ---------- Açılır menü */
+nav .dd{position:relative}
+.ddb{background:none;border:0;padding:9px 0;font:inherit;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px}
+.ddb:after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.ddb:hover,.ddb.on{color:var(--accent)}
+.ddb.on{font-weight:600;border-bottom:2px solid #ad713e}
+nav .dd>ul{display:none;position:absolute;top:100%;left:-16px;min-width:210px;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px #1b353218;padding:6px 0;z-index:10}
+nav .dd>ul a{display:block;padding:8px 16px;border:0;white-space:nowrap}
+nav .dd>ul a:hover{background:#f1f6f5}
+nav .dd>ul a.on{border:0;background:#e6f0ef}
+@media(min-width:761px){
+ nav .dd:hover>ul,nav .dd:focus-within>ul,nav .dd.open>ul{display:flex}
+ nav .dd:hover>.ddb:after,nav .dd.open>.ddb:after{transform:rotate(225deg) translateY(-2px)}
+ nav .dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:8px}
+}
+@media(max-width:760px){
+ .ddb{width:100%;padding:12px 0 4px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:default}
+ .ddb:after{display:none}
+ .ddb.on{border-bottom:0}
+ nav ul.open .dd>ul{display:flex;position:static;border:0;box-shadow:none;padding:0 0 6px;min-width:0;background:none}
+ nav .dd>ul a{padding:8px 0 8px 14px}
+}
+nav>ul{align-items:center}
+.ddb{line-height:inherit}
+nav .dd:nth-last-child(2)>ul{left:auto;right:-16px}
