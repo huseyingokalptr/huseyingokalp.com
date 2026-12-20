@@ -20,7 +20,7 @@
     ['İlk dönem (Câhiliye–Râşidîn)', [0, 1, 2, 3]], ['Emevîler ve Abbâsîler', [4, 5]],
     ['Endülüs, Mağrib, Mısır-Şam hanedanları', [6, 7]], ['Osmanlı dışı Türk-İslam devletleri', [8]],
     ['Osmanlı', [9]], ['Çağdaş, genel, belirsiz', [10, 11, 12]]];
-  var PAL = ['#7a3b2e', '#c0703f', '#d9a84e', '#6f8f5a', '#3f6f84', '#a89f92'];
+  var PAL = ['#155352', '#4f9a92', '#d9a84e', '#ad713e', '#7a3b2e', '#a89f92'];
 
   var T, R = [], F = { q: '', tur: '', y1: 0, y2: 0, uni: '', donem: '', tema: '', danisman: '', cografya: '', dil: '' };
   // tur: '' | 'yl' | 'dr' (derece), ttur: tez türü indeksi. URL'de 'tur' tez türünü değil dereceyi taşır.

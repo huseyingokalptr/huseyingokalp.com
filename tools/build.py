@@ -189,7 +189,7 @@ fmt = lambda n: f'{n:,}'.replace(',', '.')
 def sel(key, label):
     return f'<label>{label}<select data-k="{key}"><option value="">Tümü</option></select></label>'
 def card(id_, title, sub, wide=False):
-    return f'<figure class="tz-card{" wide" if wide else ""}"><figcaption><b>{title}</b><span>{sub}</span></figcaption><div class="tz-chart" id="{id_}"></div></figure>'
+    return f'<div class="tz-card{" wide" if wide else ""}"><div class="tz-cap"><b>{title}</b><span>{sub}</span></div><div class="tz-chart" id="{id_}"></div></div>'
 tez = f'''<div class="page-head"><h1>İslam Tarihi Tezleri</h1><p>YÖK Ulusal Tez Merkezi’nde kayıtlı, {y0}–{y1} arasında tamamlanmış {fmt(n_t)} İslam Tarihi yüksek lisans ve doktora tezi. Grafikler seçtiğiniz filtrelere göre güncellenir; bir çubuğa tıklamak da o değere göre süzer.</p>
 <div class="btns" style="margin-top:16px"><a class="btn fill" href="assets/dosya/Islam_Tarihi_Tezleri_Rapor.pdf" download>Raporu indir (PDF, 52 sayfa)</a><a class="btn" href="#liste">Tez listesine git</a></div></div>
 <div id="tz" class="tz">

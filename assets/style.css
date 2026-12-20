@@ -163,7 +163,7 @@ main:has(.timeline),main:has(.links){max-width:860px}
  nav ul a{display:block;padding:9px 0;border-top:1px solid var(--line)}
 }
 /* ---------- İslam Tarihi Tezleri */
-.tz{--yl:#d6a88f;--dr:#7a3b2e}
+.tz{--yl:#9fc4c0;--dr:var(--accent)}
 .tz-kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 18px}
 .tz-kpi .stat{padding:12px 8px}.tz-kpi .stat b{font-size:28px}
 .tz-bar{position:sticky;top:78px;z-index:4;background:var(--paper);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;font-family:Inter,sans-serif;font-size:13px}
@@ -178,7 +178,7 @@ main:has(.timeline),main:has(.links){max-width:860px}
 .tz-filters select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:13px;color:var(--ink)}
 .tz-years{display:flex;align-items:center;gap:6px}
 .tz-active{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:8px;margin:6px 0 4px;font-family:Inter,sans-serif;font-size:12.5px}
-.tz-chip{border:1px solid var(--accent);background:#f6ece8;color:var(--accent);border-radius:999px;padding:4px 11px;font:inherit;cursor:pointer}
+.tz-chip{border:1px solid var(--accent);background:#e6f0ef;color:var(--accent);border-radius:999px;padding:4px 11px;font:inherit;cursor:pointer}
 .tz-chip span{opacity:.75}
 .tz-link{border:0;background:none;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
 .tz-link:hover{text-decoration-color:var(--accent)}
@@ -189,15 +189,15 @@ main:has(.timeline),main:has(.links){max-width:860px}
 .tz-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .tz-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px;min-width:0}
 .tz-card.wide{grid-column:1/-1}
-.tz-card figcaption{margin-bottom:12px;line-height:1.3}
-.tz-card figcaption b{display:block;font-size:19px}
-.tz-card figcaption span{font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+.tz-card .tz-cap{margin-bottom:12px;line-height:1.3}
+.tz-card .tz-cap b{display:block;font-size:19px}
+.tz-card .tz-cap span{font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
 .tz-chart{font-family:Inter,sans-serif;font-size:12px}
 .hb{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,42%) 1fr;gap:10px;align-items:center;width:100%;padding:3px 4px;border-radius:4px;cursor:pointer}
 .hb.static{cursor:default}
-.hb:not(.static):hover{background:#f6f1e8}
+.hb:not(.static):hover{background:#f1f6f5}
 .hb:focus-visible,.yb:focus-visible,.sb:focus-visible{outline:2px solid var(--accent)}
-.hb.on{background:#f6ece8;font-weight:600}
+.hb.on{background:#e6f0ef;font-weight:600}
 .hb.dim .ht>span:not(.hn){opacity:.35}
 .hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .ht{display:flex;align-items:center;height:16px}
@@ -219,7 +219,7 @@ main:has(.timeline),main:has(.links){max-width:860px}
 .yb.dim .yv span{opacity:.25}
 .yx{height:22px;line-height:22px;font-size:10.5px;color:var(--muted);text-align:center;overflow:visible;white-space:nowrap}
 .sb{all:unset;box-sizing:border-box;display:grid;grid-template-columns:64px 1fr 44px;gap:10px;align-items:center;width:100%;padding:4px;cursor:pointer;border-radius:4px}
-.sb:hover{background:#f6f1e8}
+.sb:hover{background:#f1f6f5}
 .sl{color:var(--muted)}.sn{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 .st{display:flex;height:24px;border-radius:3px;overflow:hidden;background:#f2ede4}
 .st span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:10.5px;min-width:0;overflow:hidden}
@@ -234,7 +234,7 @@ main:has(.timeline),main:has(.links){max-width:860px}
 .tz-list li{padding:14px 0;border-bottom:1px dotted var(--line);display:grid;grid-template-columns:78px 1fr;gap:14px}
 .tz-list .y{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);padding-top:4px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .deg{font-size:10.5px;padding:1px 6px;border-radius:3px;color:#fff}
-.deg.yl{background:#b07a5f}.deg.dr{background:var(--dr)}
+.deg.yl{background:#5f9c96}.deg.dr{background:var(--dr)}
 .tz-list .t{font-weight:600}
 .tz-list .m{color:var(--muted);font-size:16.5px}
 .tz-list .m .tz-link{font-size:inherit;font-family:inherit}
