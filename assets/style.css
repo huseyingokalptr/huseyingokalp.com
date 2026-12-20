@@ -337,3 +337,26 @@ nav .dd:nth-last-child(2)>ul{left:auto;right:-16px}
  .hnav{left:20px;bottom:24px}
 }
 body:has(.hslider){overflow-x:clip}
+/* Son eklenenler, yazılar, iletişim notu */
+.latest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.lcard,.lcard.vcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;color:var(--ink);transition:border-color .2s,transform .2s}
+.lcard:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+.lcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lcard b{font-size:21px;line-height:1.25;font-weight:600}
+.lcard .d{color:var(--muted);font-size:16.5px;line-height:1.45}
+.lcard .go{margin-top:auto;font:500 14px Inter,sans-serif;color:#914b2c}
+.lcard .thumb{display:block;width:calc(100% + 44px);margin:-22px -22px 4px;border-radius:9px 9px 0 0}
+.tagpill{display:inline-block;align-self:flex-start;font:600 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#954d2e;border:1px solid #e2c6b6;background:#fbf3ee;border-radius:999px;padding:6px 11px;margin-bottom:14px}
+.pmeta{font:500 13px Inter,sans-serif!important;color:var(--muted)}
+.post{max-width:760px}
+.nlist{list-style:none;margin:6px 0 30px;padding:0;counter-reset:n}
+.nlist li{counter-increment:n;position:relative;padding:16px 0 16px 52px;border-bottom:1px dotted var(--line);font-size:19px;line-height:1.6}
+.nlist li:before{content:counter(n);position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font:600 13px/34px Inter,sans-serif;text-align:center}
+.ylist{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
+.ylist a{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;color:var(--ink)}
+.ylist a:hover{border-color:var(--accent);text-decoration:none}
+.ylist b{font-size:24px;font-weight:600}
+.ylist .d{color:var(--muted)}
+.ylist .tagpill{margin-bottom:4px}
+.note{margin-top:26px;padding:14px 18px;border-left:3px solid #ad643e;background:#f6eae0;font-size:16.5px}
+@media (max-width:760px){.latest{grid-template-columns:1fr}.nlist li{font-size:17.5px;padding-left:46px}}
