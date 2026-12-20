@@ -39,7 +39,7 @@ def page(fn, title, desc, body, modal=False, scripts=()):
 <header class="top"><div class="wrap"><nav>
   <a class="brand" href="index.html">Hüseyin Gökalp</a>
   <button class="menu-btn" aria-label="Menü">Menü</button>
-  <ul>{nav}</ul>
+  <ul id="menu">{nav}</ul>
 </nav></div></header>
 <main class="wrap">
 {body}
